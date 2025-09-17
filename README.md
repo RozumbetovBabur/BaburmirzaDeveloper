@@ -1,0 +1,2 @@
+# BaburmirzaDeveloper
+O'zimning profilim
