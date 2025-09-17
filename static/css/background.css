@@ -1,0 +1,31 @@
+#Fon start
+body, html {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  /* Gradient fon */
+  background: linear-gradient(-45deg, #ff6b6b, #feca57, #48dbfb, #1dd1a1);
+  background-size: 400% 400%;
+  animation: moveBackground 15s ease infinite;
+  font-family: sans-serif;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes moveBackground {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+h1 {
+  font-size: 3rem;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+}
+#fon end

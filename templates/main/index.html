@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baburmirza — Professional Backend Developer</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-title">
+<!--                <img src="{% static 'images/1.png' %}" alt="Logo" class="logo">-->
+                <div class="title-text">
+                    <h1>Baburmirza Professional Backend Developer</h1>
+                </div>
+            </div>
+            <p class="subtitle">Django & Telegram botlar orqali biznesingizni raqamlashtiring</p>
+        </header>
+    </div>
+     <!-- 🔔 Xabar joyi -->
+
+    {% if messages %}
+    <div id="customModal" class="modal-overlay">
+        <div class="modal-content success">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+
+    <!-- qolgan content ... -->
+    <section class="about">
+        <h2>Men haqimda</h2>
+        <p>👤 Dasturchi o‘z sohasi va ishi bilan yashaydigan, mas’uliyatli va intiluvchan dasturchi.
+Men zamonaviy texnologiyalar, backend tizimlar va Telegram botlar ishlab chiqish yo‘nalishida chuqur bilim va tajribaga egaman.
+
+Men ilg‘or Python dasturlash tilida samarali va barqaror tizimlar yaratishga ixtisoslashganman. Telegram botlar, API integratsiya, SQL bazalar bilan ishlash — mening kundalik mashg‘ulotim.
+
+<p> 🧩 O‘ylangan va foydalanuvchi ehtiyojlariga mos kodlar — bu men uchun san’at.</p>
+    </section>
+
+    <section class="services">
+        <h2>Ko‘nikmalarim:</h2>
+        <ul>
+            <li>Python</li>
+            <li>Django</li>
+            <li>FastAPI</li>
+            <li>Telegram botlari</li>
+            <li>API integratsiyalari</li>
+        </ul>
+        <h2>Ma’lumotlar bazalari:</h2>
+        <ul>
+            <li>PostgreSQL</li>
+            <li>MySQL</li>
+            <li>SQLite</li>
+        </ul>
+
+        <p>Python | Django | FastAPI | Telegram Botlar | API Integratsiyalar</p>
+
+        <p>🎯 Yechimga yo‘naltirilgan, barqaror va zamonaviy backend tizimlar yaratuvchisi.</p>
+        <p> 🧠 Har bir loyiha — chuqur tahlil, aniqlik va mukammal natijaga yo‘naltirilgan.</p>
+        <p>⚙️ Avtomatlashtirish, API integratsiya, ma’lumotlar bazasi bilan ishlash — mening kuchli tomonlarim.</p>
+
+        <p>🚀 Python asosidagi texnologiyalar yordamida biznesingizni raqamli rivojlantiring!</p>
+        <p>✅ Tez, ishonchli, xavfsiz va foydalanuvchiga qulay dasturiy echimlar.</p>
+
+        <h2>Xizmatlarim</h2>
+        <ul>
+            <li>Telegram botlar ishlab chiqish (buyurtmalar, to‘lovlar, avtomatlashtirish)</li>
+            <li>Web-ilovalar yaratish (Django/FastAPI asosida)</li>
+            <li>Backend API’lar ishlab chiqish va integratsiya qilish</li>
+            <li>Ma’lumotlar bazasi dizayni va optimallashtirish (PostgreSQL, MySQL, SQLite)</li>
+            <li>CRM / admin panel / boshqaruv tizimlarini yaratish</li>
+            <li>Amaldagi loyihalarni texnik qo‘llab-quvvatlash va kengaytirish</li>
+            <li>Autentifikatsiya va foydalanuvchi boshqaruvi (JWT, OAuth)</li>
+            <li>Xizmatlarni serverga joylashtirish (deployment)</li>
+        </ul>
+
+    </section>
+
+    <section class="contact">
+        <h2>Aloqa</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="Ism familiyangizni kiriting!">
+            <input type="tel" name="phone" placeholder="Telefon raqamingiz" pattern="\+998[0-9]{9}" required>
+            <textarea name="message" placeholder="Xabaringiz"></textarea>
+            <button type="submit">Yuborish</button>
+        </form>
+    </section>
+<script>
+    window.addEventListener("load", function () {
+        let modal = document.getElementById("customModal");
+        if (modal) {
+            setTimeout(() => {
+                modal.style.transition = "opacity 0.5s ease";
+                modal.style.opacity = "0";
+                setTimeout(() => modal.remove(), 500);
+            }, 3000); // 3 soniya ko‘rinadi
+        }
+    });
+</script>
+
+
+</body>
+</html>
